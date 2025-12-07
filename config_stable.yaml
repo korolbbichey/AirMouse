@@ -1,0 +1,60 @@
+# Camera settings
+camera_index: 0
+camera_width: 640
+camera_height: 480
+camera_fps: 30
+
+# Hand tracking
+detection_confidence: 0.7
+tracking_confidence: 0.6
+model_complexity: 0  # 0 = lite (faster), 1 = full (more accurate)
+tracking_point: "palm"  # Using palm for more stable tracking
+
+# Gesture detection
+pinch_threshold: 0.025  # Very strict - fingers must be very close
+dwell_time: 1.0  # Long dwell time
+debounce_time: 0.4  # Long debounce to prevent accidental clicks
+drag_hold_time: 0.7  # Longer hold time for stable dragging
+scroll_threshold: 0.04  # Higher threshold to prevent accidental scrolls
+min_confidence: 0.7  # Higher confidence required for stability (fallback only)
+stability_frames: 5  # More frames for maximum stability
+stability_bypass_confidence: 0.8  # High threshold for stability bypass
+
+# Per-gesture confidence thresholds (Phase 1 improvements)
+pinch_confidence: 0.5  # Higher for stability
+peace_sign_confidence: 0.65  # Strict for stability
+three_finger_confidence: 0.60  # Strict for stability
+dwell_confidence: 0.55  # Moderate
+
+# Phase 2: Flexion detection (joint angles)
+extended_flexion_max: 0.25  # Stricter - must be more extended
+folded_flexion_min: 0.65  # Stricter - must be more folded
+use_flexion_detection: true  # Enable angle-based detection
+z_axis_weight: 0.5  # Weight for z-axis in 3D distance (0-1)
+
+# Phase 2: Visibility filtering
+min_landmark_visibility: 0.6  # Higher threshold for stability
+min_landmark_presence: 0.6  # Higher threshold for stability
+enable_visibility_filtering: true  # Enable landmark quality filtering
+
+# Smoothing filter - Heavy smoothing for stability
+filter_type: "kalman"  # Kalman filter for maximum smoothing
+filter_params:
+  process_noise: 0.005
+  measurement_noise: 0.15
+
+# Coordinate mapping - Very conservative settings
+dead_zone_radius: 0.15  # Very large dead zone (15% of frame)
+active_zone_radius: 0.30  # Smaller active zone
+sensitivity: 0.7  # Lower sensitivity
+acceleration: 1.0  # No acceleration
+
+# Camera features
+auto_reconnect: true  # Automatically reconnect if camera disconnects
+
+# Performance
+target_fps: 30
+enable_frame_skip: false  # Stability is priority over speed
+
+# UI
+show_debug: true

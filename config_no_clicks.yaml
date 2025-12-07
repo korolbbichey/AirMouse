@@ -1,0 +1,65 @@
+# Camera settings
+camera_index: 0
+camera_width: 640
+camera_height: 480
+camera_fps: 30
+
+# Hand tracking
+detection_confidence: 0.7
+tracking_confidence: 0.6
+model_complexity: 0
+tracking_point: "palm"  # Palm for stable tracking
+
+# Gesture detection - DISABLED
+# Set threshold very low so pinch never triggers
+pinch_threshold: 0.01  # Nearly impossible to trigger accidentally
+dwell_time: 10.0  # Extremely long - effectively disabled
+debounce_time: 1.0  # Long debounce
+drag_hold_time: 10.0  # Disabled - extremely long
+scroll_threshold: 1.0  # Disabled - impossibly high threshold
+min_confidence: 0.99  # Disabled - nearly impossible to reach (fallback only)
+stability_frames: 100  # Disabled - too many frames required
+stability_bypass_confidence: 0.99  # Disabled - impossibly high
+
+# Per-gesture confidence thresholds (Phase 1 improvements) - ALL DISABLED
+pinch_confidence: 0.99  # Disabled
+peace_sign_confidence: 0.99  # Disabled
+three_finger_confidence: 0.99  # Disabled
+dwell_confidence: 0.99  # Disabled
+
+# Phase 2: Flexion detection (joint angles) - DISABLED
+extended_flexion_max: 0.01  # Disabled - impossible to achieve
+folded_flexion_min: 0.99  # Disabled - impossible to achieve
+use_flexion_detection: false  # Disabled
+z_axis_weight: 0.5  # Not used when gestures disabled
+
+# Phase 2: Visibility filtering - DISABLED (very strict)
+min_landmark_visibility: 0.99  # Disabled - too strict
+min_landmark_presence: 0.99  # Disabled - too strict
+enable_visibility_filtering: false  # Disabled
+
+# Smoothing filter
+filter_type: "one_euro"
+filter_params:
+  min_cutoff: 0.5
+  beta: 0.005
+
+# Coordinate mapping
+dead_zone_radius: 0.10
+active_zone_radius: 0.35
+sensitivity: 1.2
+acceleration: 1.0
+
+# Camera features
+auto_reconnect: true  # Automatically reconnect if camera disconnects
+
+# Performance
+target_fps: 30
+enable_frame_skip: false
+
+# UI
+show_debug: true
+
+# NOTE: This config disables click gestures.
+# Use your physical mouse or keyboard for clicking.
+# This is useful if you only want cursor movement.

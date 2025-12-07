@@ -1,0 +1,61 @@
+# Camera settings
+camera_index: 0
+camera_width: 640
+camera_height: 480
+camera_fps: 30
+
+# Hand tracking
+detection_confidence: 0.7
+tracking_confidence: 0.6
+model_complexity: 0  # 0 = lite (faster), 1 = full (more accurate)
+tracking_point: "index"  # "index" or "palm"
+
+# Gesture detection
+pinch_threshold: 0.03  # Smaller = fingers must be closer (was 0.05)
+dwell_time: 0.8  # Longer dwell time to avoid accidental clicks
+debounce_time: 0.3  # Longer debounce to prevent double-clicks (was 0.15)
+drag_hold_time: 0.5  # Time to hold pinch before drag starts
+scroll_threshold: 0.03  # Movement threshold for scroll detection
+min_confidence: 0.6  # Minimum gesture confidence (fallback only)
+stability_frames: 3  # Frames gesture must be stable before triggering
+stability_bypass_confidence: 0.7  # Confidence to bypass stability check
+
+# Per-gesture confidence thresholds (Phase 1 improvements)
+# Lower thresholds = easier to trigger, higher = more stability required
+pinch_confidence: 0.4  # Pinch is very reliable
+peace_sign_confidence: 0.55  # Peace sign needs moderate stability
+three_finger_confidence: 0.5  # Three-finger slightly more lenient
+dwell_confidence: 0.45  # Dwell more lenient
+
+# Phase 2: Flexion detection (joint angles)
+extended_flexion_max: 0.30  # Max flexion to be "extended" (0=straight, 1=curled)
+folded_flexion_min: 0.60  # Min flexion to be "folded"
+use_flexion_detection: true  # Enable angle-based detection
+z_axis_weight: 0.5  # Weight for z-axis in 3D distance (0-1)
+
+# Phase 2: Visibility filtering
+min_landmark_visibility: 0.5  # Min visibility score for landmark quality
+min_landmark_presence: 0.5  # Min presence score for landmark quality
+enable_visibility_filtering: true  # Enable landmark quality filtering
+
+# Smoothing filter
+filter_type: "one_euro"  # "ema", "one_euro", or "kalman"
+filter_params:
+  min_cutoff: 0.5  # Lower = more smoothing (was 1.0)
+  beta: 0.005  # Lower = less responsive to speed changes (was 0.007)
+
+# Coordinate mapping
+dead_zone_radius: 0.10  # Larger dead zone = less drift (was 0.05)
+active_zone_radius: 0.35
+sensitivity: 1.0  # Lower = slower, more controlled movement (was 1.5)
+acceleration: 1.0  # Linear response for easier control (was 1.2)
+
+# Camera features
+auto_reconnect: true  # Automatically reconnect if camera disconnects
+
+# Performance
+target_fps: 30
+enable_frame_skip: false  # Skip frames if processing too slow
+
+# UI
+show_debug: true

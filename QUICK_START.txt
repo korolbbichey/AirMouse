@@ -1,0 +1,105 @@
+╔══════════════════════════════════════════════════════════════╗
+║            AIRMOUSE - QUICK START GUIDE                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│ IMPORTANT: Always use the run scripts or activate venv!     │
+│ DON'T run "python src\main.py" directly!                    │
+└──────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════
+ HOW TO RUN
+═══════════════════════════════════════════════════════════════
+
+  ╭─ Option 1: Default Config (Balanced) ──────────────╮
+  │                                                     │
+  │   .\run.bat                                         │
+  │                                                     │
+  │   • Moderate dead zone (10%)                        │
+  │   • Balanced sensitivity                            │
+  │   • Uses index finger tracking                      │
+  ╰─────────────────────────────────────────────────────╯
+
+  ╭─ Option 2: Stable Config (RECOMMENDED) ────────────╮
+  │                                                     │
+  │   .\run_stable.bat                                  │
+  │                                                     │
+  │   • Large dead zone (15%) - NO DRIFT                │
+  │   • Low sensitivity                                 │
+  │   • Uses palm tracking (more stable)                │
+  │   • Heavy smoothing (Kalman filter)                 │
+  │   ⭐ BEST FOR FIRST TIME USE                        │
+  ╰─────────────────────────────────────────────────────╯
+
+  ╭─ Option 3: Responsive Config ──────────────────────╮
+  │                                                     │
+  │   .\run_responsive.bat                              │
+  │                                                     │
+  │   • Small dead zone (8%)                            │
+  │   • High sensitivity                                │
+  │   • Light smoothing (fast response)                 │
+  │   • Best for experienced users                      │
+  ╰─────────────────────────────────────────────────────╯
+
+  ╭─ Option 4: No Clicks (Movement Only) ──────────────╮
+  │                                                     │
+  │   .\run_no_clicks.bat                               │
+  │                                                     │
+  │   • Disables all gesture clicks                     │
+  │   • Only moves cursor                               │
+  │   • Use physical mouse to click                     │
+  │   ⭐ BEST if you get accidental clicks              │
+  ╰─────────────────────────────────────────────────────╯
+
+═══════════════════════════════════════════════════════════════
+ CONTROLS (When Running)
+═══════════════════════════════════════════════════════════════
+
+  q or ESC  →  Quit application
+  p         →  Pause/Resume tracking
+  c         →  Recalibrate center point
+  d         →  Toggle debug overlay
+
+  Gestures:
+  • Pinch (thumb + index) = Left click
+  • Move hand = Move cursor
+  • Hold still = Dwell click (if enabled)
+
+═══════════════════════════════════════════════════════════════
+ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+  ❌ Error: "Cannot import mediapipe" or protobuf error
+     → You forgot to use the run script!
+     → Use: .\run.bat or .\run_stable.bat
+
+  🔄 Cursor keeps drifting
+     → Use: .\run_stable.bat
+     → Or press 'c' to recalibrate center
+
+  👆 Accidental clicks when moving hand
+     → Use: .\run_stable.bat (strict pinch detection)
+     → Or use: .\run_no_clicks.bat (disable clicks)
+     → See CONFIG_GUIDE.md for pinch_threshold tuning
+
+  📹 Camera not opening
+     → Check camera permissions
+     → Close other apps using camera
+     → Try different camera_index in config.yaml
+
+  🖱️ Cursor too slow/fast
+     → Edit config.yaml and adjust "sensitivity"
+     → See CONFIG_GUIDE.md for details
+
+═══════════════════════════════════════════════════════════════
+ FIRST TIME SETUP
+═══════════════════════════════════════════════════════════════
+
+  If you haven't run setup yet:
+
+  1. .\setup.bat              (one time only)
+  2. .\run_stable.bat         (every time you want to use it)
+
+═══════════════════════════════════════════════════════════════
+
+For more details: See README.md and CONFIG_GUIDE.md

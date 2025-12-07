@@ -1,0 +1,59 @@
+# Camera settings
+camera_index: 0
+camera_width: 640
+camera_height: 480
+camera_fps: 30
+
+# Hand tracking
+detection_confidence: 0.7
+tracking_confidence: 0.5
+model_complexity: 0
+tracking_point: "index"  # Index finger for precise control
+
+# Gesture detection
+pinch_threshold: 0.03  # Strict enough to avoid false positives
+dwell_time: 0.6
+debounce_time: 0.25  # Prevent accidental clicks
+drag_hold_time: 0.4  # Quick drag start for responsiveness
+scroll_threshold: 0.025  # Lower threshold for responsive scrolling
+min_confidence: 0.55  # Lower confidence for faster response (fallback only)
+stability_frames: 2  # Fewer frames for quicker gesture detection
+stability_bypass_confidence: 0.65  # Lower for quick response
+
+# Per-gesture confidence thresholds (Phase 1 improvements)
+pinch_confidence: 0.35  # Very low for quick response
+peace_sign_confidence: 0.50  # Moderate for balance
+three_finger_confidence: 0.45  # Lower for responsiveness
+dwell_confidence: 0.40  # Quick dwell detection
+
+# Phase 2: Flexion detection (joint angles)
+extended_flexion_max: 0.35  # More lenient for responsiveness
+folded_flexion_min: 0.55  # More lenient for responsiveness
+use_flexion_detection: true  # Enable angle-based detection
+z_axis_weight: 0.5  # Weight for z-axis in 3D distance (0-1)
+
+# Phase 2: Visibility filtering
+min_landmark_visibility: 0.4  # Lower threshold for responsiveness
+min_landmark_presence: 0.4  # Lower threshold for responsiveness
+enable_visibility_filtering: true  # Enable landmark quality filtering
+
+# Smoothing filter - Light smoothing for responsiveness
+filter_type: "ema"
+filter_params:
+  alpha: 0.5  # Higher alpha = more responsive
+
+# Coordinate mapping - Responsive settings
+dead_zone_radius: 0.08
+active_zone_radius: 0.40
+sensitivity: 2.0  # Higher sensitivity
+acceleration: 1.5  # More acceleration
+
+# Camera features
+auto_reconnect: true  # Automatically reconnect if camera disconnects
+
+# Performance
+target_fps: 30
+enable_frame_skip: true  # Enable for maximum responsiveness
+
+# UI
+show_debug: true

@@ -1,0 +1,64 @@
+# Camera settings
+camera_index: 0
+camera_width: 640
+camera_height: 480
+camera_fps: 30
+
+# Hand tracking
+detection_confidence: 0.5  # LOWER - easier to detect hand
+tracking_confidence: 0.5
+model_complexity: 0
+tracking_point: "index"  # Index for gesture testing
+
+# Gesture detection - OPTIMIZED FOR GESTURE TESTING
+pinch_threshold: 0.03  # Standard pinch threshold
+dwell_time: 1.5  # Long to avoid accidental triggers
+debounce_time: 0.5  # Longer debounce for testing
+drag_hold_time: 0.6  # Moderate drag hold time
+scroll_threshold: 0.04  # Moderate scroll threshold
+min_confidence: 0.5  # LOWER - easier to trigger gestures (fallback only)
+stability_frames: 2  # FEWER - faster gesture detection
+stability_bypass_confidence: 0.6  # Lower threshold to bypass stability check
+
+# Per-gesture confidence thresholds (Phase 1 improvements)
+pinch_confidence: 0.35  # Very low for reliable pinch detection
+peace_sign_confidence: 0.45  # Lower for easier peace sign
+three_finger_confidence: 0.40  # Lower for easier three-finger
+dwell_confidence: 0.40  # Lower for easier dwell
+
+# Phase 2: Flexion detection (joint angles)
+extended_flexion_max: 0.35  # Max flexion to be "extended" (0=straight, 1=curled)
+folded_flexion_min: 0.55  # Min flexion to be "folded" - more lenient for testing
+use_flexion_detection: true  # Enable angle-based detection
+z_axis_weight: 0.5  # Weight for z-axis in 3D distance (0-1)
+
+# Phase 2: Visibility filtering
+min_landmark_visibility: 0.4  # Min visibility score (lower = more lenient)
+min_landmark_presence: 0.4  # Min presence score (lower = more lenient)
+enable_visibility_filtering: false  # DISABLED for testing - might be too strict
+
+# Smoothing filter
+filter_type: "one_euro"
+filter_params:
+  min_cutoff: 0.5
+  beta: 0.005
+
+# Coordinate mapping
+dead_zone_radius: 0.10
+active_zone_radius: 0.35
+sensitivity: 1.0
+acceleration: 1.0
+
+# Camera features
+auto_reconnect: true
+
+# Performance
+target_fps: 30
+enable_frame_skip: false
+
+# UI
+show_debug: true
+
+# NOTE: This config is optimized for testing gestures.
+# Lower stability requirements make gestures easier to trigger.
+# Good for learning the gestures before switching to stable config.
